@@ -624,12 +624,11 @@ class InferenceServer(UnixDomainSocketInferenceServer):
                     device = f"cuda:{i}"
                     device_idx = i
                     break
-            if device is None and len(cuda_devices) == 1:
+            ## 默认用了第一张卡
+            if device is None:
                 logging.warning(f"No RTX 5090 found, using first GPU: {cuda_devices[0]}")
                 device = "cuda:0"
                 device_idx = 0
-            elif device is None:
-                raise ValueError("No RTX 5090 found and multiple GPUs available.")
             self.device = device
             self.device_idx = device_idx
         elif torch.backends.mps.is_available():
